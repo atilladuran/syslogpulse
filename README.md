@@ -41,3 +41,9 @@ Reports are optional and may contain sensitive paths. Watch mode creates a new r
 Initial version 1.0.0; runtime validation pending. No license selected.
 
 **Keywords:** linux, syslog, syslog-ng, rsyslog, log-monitoring, observability, siem, python, network-monitoring, troubleshooting, log-management.
+
+## Terminal preview
+
+![Illustrative terminal output](docs/terminal-preview.svg)
+
+*Illustrative output using synthetic data; not a captured execution. Some lines are abbreviated for readability.*
