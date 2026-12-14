@@ -1,5 +1,7 @@
 # SyslogPulse
 
+**English** | [Türkçe](README.tr.md)
+
 Vendor-neutral Linux syslog file freshness and growth diagnostics.
 
 ## Architecture & workflow
@@ -34,11 +36,22 @@ FRESH means recent modification, not proof of successful network delivery. STALE
 
 Socket inspection checks the selected port (default 514) for TCP and UDP. A socket does not establish end-to-end delivery. Configuration inspection currently checks standard path presence only; it does not parse rules or validate syntax. No packets are captured and no services or source files are modified.
 
-Reports are optional and may contain sensitive paths. Watch mode creates a new report per cycle if exports are enabled. Use reasonable sampling intervals for large archives.
+Reports are optional and may contain sensitive paths. Watch mode is terminal-only. One-shot exports are capped at ten entries per user and destination; move old reports manually.
+
+## Production safeguards
+
+Each snapshot is limited to 60 seconds, 20,000 entries and 200 entries/second by default. Use --max-duration, --max-entries and --max-rate to adjust. Sampling performs two snapshots. Watch waits at least 60 seconds between cycles; sample delay is capped at 300 seconds. CPU nice is increased by 19, address space is capped at 256 MiB, and a per-user lock prevents overlapping runs. Different device IDs and symlinks are skipped; same-device bind mounts are not detected. No persistent logs. Blocking filesystem calls may exceed the cooperative deadline. Partial scans suppress growth estimates and return 2 in one-shot mode. External command output is captured in memory subject to the process memory limit. For idle I/O scheduling, use ionice -c3 if supported.
+
+## Testing
+
+```bash
+python3 -m py_compile syslogpulse.py
+python3 -m unittest discover -s tests -v
+```
 
 ## Status
 
-Initial version 1.0.0; runtime validation pending. No license selected.
+Version 1.1.0; runtime validation pending. No license selected.
 
 **Keywords:** linux, syslog, syslog-ng, rsyslog, log-monitoring, observability, siem, python, network-monitoring, troubleshooting, log-management.
 
